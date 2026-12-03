@@ -1,0 +1,25 @@
+# Vagrant generated files
+.vagrant/
+ubuntu-automation/.vagrant/
+
+# SSH keys and credentials
+*.pub
+*.pem
+private_key
+id_rsa
+id_ed25519
+
+# Accidentally generated SSH command files
+ssh-copy-id*
+
+# Deployment logs
+*.log
+ubuntu-automation/logs/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Windows files
+Thumbs.db
+Desktop.ini

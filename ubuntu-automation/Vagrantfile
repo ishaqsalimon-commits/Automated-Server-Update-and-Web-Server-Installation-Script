@@ -1,0 +1,31 @@
+
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "bento/ubuntu-24.04"
+
+  servers = {
+    "server1" => "192.168.56.11",
+    "server2" => "192.168.56.12",
+    "server3" => "192.168.56.13",
+    "server4" => "192.168.56.14",
+    "server5" => "192.168.56.15"
+  }
+
+  servers.each do |name, ip|
+
+    config.vm.define name do |server|
+
+      server.vm.hostname = name
+
+      server.vm.network "private_network", ip: ip
+
+      server.vm.provider "virtualbox" do |vb|
+        vb.memory = 1024
+        vb.cpus = 1
+      end
+
+    end
+
+  end
+
+end
